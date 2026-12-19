@@ -1,6 +1,6 @@
 // Cap Guerlédan · service worker
 // index.html en "réseau d'abord" (les mises à jour arrivent tout de suite), le reste en cache d'abord.
-const CACHE="capguerledan-v2";
+const CACHE="capguerledan-v2-1";
 const FILES=["./","./index.html","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

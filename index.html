@@ -283,7 +283,7 @@ const LIB={
   spec:[["4 × 800 m en côte",[B(4,800,"cote",800,"descente")]],["5 × 600 m en côte",[B(5,600,"cote",600,"descente")]],["3 × 1200 m en côte",[B(3,1200,"cote",1200,"descente")]],["2 × 1500 m montée continue",[B(2,1500,"cote",1500,"descente")]]]
  }
 };
-const DEFAULTS={vma:15,start:"2026-12-21",goal:"2027-05-16",goalKm:72,goalD:2700,loups:"2027-05-01",loupsKm:26,loupsD:600,r50:"2027-04-04",r50km:50,r50d:1500,vol0:25,volMax:52};
+const DEFAULTS={vma:15,start:"2026-12-14",goal:"2027-05-16",goalKm:72,goalD:2700,loups:"2027-05-01",loupsKm:26,loupsD:600,r50:"2027-04-04",r50km:50,r50d:1500,vol0:25,volMax:52};
 const KEY="capguerledan-v2";
 
 /* ---------- utilitaires ---------- */
@@ -681,6 +681,8 @@ $("resetBtn").onclick=async()=>{if(!await ask("Effacer toutes tes saisies et rep
 state=load();
 if(!state||!state.settings){state={settings:clone(DEFAULTS),weeks:[],sel:null,tab:"week"}}
 state.settings=Object.assign(clone(DEFAULTS),state.settings);
+// v2.1 : le plan démarre la semaine du 14 déc. (migration si rien n'a encore été saisi)
+if(state.settings.start==="2026-12-21"&&!(state.weeks||[]).some(weekTouched)){state.settings.start="2026-12-14";state.weeks=[];state.sel=null}
 buildPlan(false);
 persist();render();showTab(state.tab||"week");
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
